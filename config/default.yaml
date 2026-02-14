@@ -1,0 +1,45 @@
+# LLM Evaluation Pipeline - Default Configuration
+# See README.md for full parameter documentation.
+
+# LLM Provider Configuration
+llm:
+  provider: "openai"
+  model: "gpt-4o"
+  # Optional: rate limit (requests per second). Leave null for default.
+  initial_per_second_request_rate: null
+
+# Evaluator Selection
+# Choose from built-in evaluators or define custom ones in src/evaluators/custom.py
+evaluators:
+  - name: "faithfulness"
+    type: "builtin"
+  - name: "correctness"
+    type: "builtin"
+
+# Evaluation Execution Settings
+execution:
+  # Use async execution for better throughput on large datasets
+  async_mode: true
+  # Max concurrent LLM calls (only used in async mode)
+  concurrency: 3
+  # Max retries per failed evaluation
+  max_retries: 10
+  # Stop entire run on first error
+  exit_on_error: false
+
+# Data Settings
+data:
+  # Path to input CSV or JSON file (override via --input-file)
+  input_file: null
+  # Column mappings if your data columns differ from evaluator input fields
+  # Example: {"question": "input", "response": "output", "reference": "context"}
+  column_mapping: null
+
+# Output Settings
+output:
+  # Directory for result files
+  output_dir: "results"
+  # Save detailed per-row results
+  save_detailed: true
+  # Print summary statistics to console
+  print_summary: true

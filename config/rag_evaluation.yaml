@@ -1,0 +1,31 @@
+# RAG Pipeline Evaluation Configuration
+# Evaluates retrieval-augmented generation outputs for faithfulness and relevance.
+
+llm:
+  provider: "openai"
+  model: "gpt-4o"
+
+evaluators:
+  - name: "faithfulness"
+    type: "builtin"
+  - name: "document_relevance"
+    type: "builtin"
+
+execution:
+  async_mode: true
+  concurrency: 5
+  max_retries: 10
+  exit_on_error: false
+
+data:
+  input_file: null
+  column_mapping:
+    question: "input"
+    answer: "output"
+    retrieved_context: "context"
+    document: "document_text"
+
+output:
+  output_dir: "results"
+  save_detailed: true
+  print_summary: true
